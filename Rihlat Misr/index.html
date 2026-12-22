@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رحلة مصر | هويتي وحلمي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="logo">
+            <span class="logo-icon">𓋹</span>
+            <span>رحلة مصر</span>
+        </div>
+
+        <nav class="main-nav">
+            <a href="#home">الرئيسية</a>
+            <a href="#places">المعالم</a>
+            <a href="#cartouche">اسمك بالهيروغليفية</a>
+            <a href="#history">التاريخ</a>
+            <a href="#challenge">تحدي الابتكار</a>
+            <a href="#quiz">الاختبار</a>
+            <a href="#future">رؤية 2030</a>
+        </nav>
+
+        <div class="header-actions">
+            <span id="passport-badge" class="passport-badge" title="المعالم التي اكتشفتها">🛂 جواز رحلتي: 1/8</span>
+            <button id="theme-toggle" class="icon-btn" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل ليل / نهار">
+                <span class="theme-symbol">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">مسابقة أبدع لوطنك · رحلة تفاعلية في حضارة مصر</p>
+            <h1>مصر، هويتي وحلمي</h1>
+            <p class="hero-desc">
+                اكتشف حكايات وطن يجمع بين عظمة الماضي وإبداع المستقبل، من ضفاف النيل الخالد وأهرامات الجيزة إلى رؤية مصر 2030.
+            </p>
+            <div class="hero-buttons">
+                <a class="btn primary" href="#places">ابدأ الرحلة ←</a>
+                <a class="btn secondary" href="#challenge">شارك بحل مبتكر</a>
+            </div>
+        </div>
+
+        <div class="scene" id="hero-scene" aria-label="رسم تفاعلي للأهرامات والنيل">
+            <div class="stars"></div>
+            <div class="celestial" id="celestial-orb" aria-hidden="true">
+                <span class="celestial-icon" id="celestial-icon">☀</span>
+            </div>
+            <div class="cloud c1"></div>
+            <div class="cloud c2"></div>
+            <div class="pyramid p3"></div>
+            <div class="pyramid p1"></div>
+            <div class="pyramid p2"></div>
+            <div class="river">
+                <div class="felucca">
+                    <div class="sail"></div>
+                    <div class="hull"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- 01: المعالم -->
+        <section id="places" class="section">
+            <div class="section-head">
+                <p class="eyebrow">01 / محطات الرحلة</p>
+                <h2>اكتشف معالم مصر</h2>
+                <p>اختر معلمًا لتكتشف حكايته وتفاصيله المعمارية وتجمعه في جواز رحلتك الرقمي.</p>
+            </div>
+
+            <div class="filter-bar" id="place-filters">
+                <button class="filter-btn active" data-filter="all">الكل (8)</button>
+                <button class="filter-btn" data-filter="ancient">آثار فرعونية</button>
+                <button class="filter-btn" data-filter="islamic">تراث إسلامي</button>
+                <button class="filter-btn" data-filter="modern">مصر الحديثة</button>
+            </div>
+
+            <div id="place-buttons" class="buttons"></div>
+
+            <article class="card place-card">
+                <div class="place-art" id="place-art"></div>
+                <div class="place-info">
+                    <div class="place-meta">
+                        <span id="place-city" class="tag"></span>
+                        <span id="place-era" class="tag gold"></span>
+                        <span id="place-built" class="tag"></span>
+                    </div>
+                    <h3 id="place-title"></h3>
+                    <p id="place-text"></p>
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <strong>🏛 أبرز المميزات:</strong>
+                            <span id="place-highlight"></span>
+                        </div>
+                        <div class="info-box">
+                            <strong>💡 هل تعلم؟</strong>
+                            <span id="place-fact"></span>
+                        </div>
+                    </div>
+                    <button id="save-passport" class="btn secondary small">✓ تم التسجيل في جواز رحلتي</button>
+                </div>
+            </article>
+        </section>
+
+        <!-- 02: اسمك بالهيروغليفية -->
+        <section id="cartouche" class="section light">
+            <div class="section-head">
+                <p class="eyebrow">02 / تجربة تفاعلية</p>
+                <h2>اكتب اسمك بالهيروغليفية</h2>
+                <p>أدخل اسمك بالعربية أو الإنجليزية ليُنقش داخل خرطوش ملكي فرعوني.</p>
+            </div>
+
+            <div class="cartouche-layout card">
+                <div class="cartouche-controls">
+                    <label for="name-input">اكتب اسمك هنا:</label>
+                    <input id="name-input" type="text" maxlength="14" placeholder="مثال: عمر أو Omar" value="عمر">
+                    <p class="hint">الخرطوش كان يُستخدم قديمًا لإحاطة أسماء الملوك والملكات لحمايتهم.</p>
+                </div>
+
+                <div class="cartouche-frame" aria-live="polite">
+                    <div class="cartouche-oval" id="hieroglyph-output"></div>
+                    <div class="cartouche-base"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03: التاريخ -->
+        <section id="history" class="section">
+            <div class="section-head">
+                <p class="eyebrow">03 / عبر الزمن</p>
+                <h2>حكاية حضارة</h2>
+                <p>رحلة مفصلة عبر 6 حقب تاريخية صنعت هوية مصر وأثّرت في العالم أجمع.</p>
+            </div>
+
+            <div id="history-buttons" class="timeline-bar"></div>
+
+            <article class="card history-card">
+                <div class="place-meta">
+                    <span id="history-period" class="tag"></span>
+                    <span id="history-impact" class="tag gold"></span>
+                </div>
+                <h3 id="history-title"></h3>
+                <p id="history-text"></p>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <strong>⭐ أبرز الإنجازات:</strong>
+                        <ul id="history-achievements" class="clean-list"></ul>
+                    </div>
+                    <div class="info-box">
+                        <strong>👤 شخصيات بارزة:</strong>
+                        <p id="history-figures" class="no-margin"></p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 04: تحدي الابتكار (مشكلة وحل لمصر) -->
+        <section id="challenge" class="section light">
+            <div class="section-head">
+                <p class="eyebrow">04 / فكّر وابتكر لمصر</p>
+                <h2>تحدي الابتكار: كيف نجعل مصر أفضل؟</h2>
+                <p>اختر تحديًا حقيقيًا يواجه الوطن واقترح فكرتك الذكية أو مشروعك الطلابي لحله.</p>
+            </div>
+
+            <div id="problem-buttons" class="buttons"></div>
+
+            <div class="challenge-grid">
+                <article class="card problem-card">
+                    <span id="problem-tag" class="tag gold"></span>
+                    <h3 id="problem-title"></h3>
+                    <p id="problem-desc"></p>
+                    <div class="fun-fact">
+                        <strong>🎯 الهدف المطلوب:</strong>
+                        <span id="problem-goal"></span>
+                    </div>
+                    <div class="info-box">
+                        <strong>💡 مثال لحل مبتكر:</strong>
+                        <span id="problem-example"></span>
+                    </div>
+                </article>
+
+                <article class="card solution-card">
+                    <h3>🚀 قدّم حلك المبتكر</h3>
+                    <form id="solution-form">
+                        <label for="solver-name">اسمك أو فريقك:</label>
+                        <input id="solver-name" type="text" placeholder="مثال: عمر أحمد" required maxlength="40">
+
+                        <label for="solution-input">فكرتك لحل المشكلة:</label>
+                        <textarea id="solution-input" rows="4" placeholder="اشرح فكرتك وكيف ستساعد مصر..." required maxlength="220"></textarea>
+
+                        <button type="submit" class="btn primary">أرسل الحل لجدار المبتكرين</button>
+                    </form>
+                </article>
+            </div>
+
+            <div class="card solutions-wall">
+                <h3>🏅 جدار حلول المبتكرين</h3>
+                <div id="solutions-list" class="solutions-list"></div>
+            </div>
+        </section>
+
+        <!-- 05: الاختبار -->
+        <section id="quiz" class="section">
+            <div class="section-head">
+                <p class="eyebrow">05 / تحدي المعرفة</p>
+                <h2>سفير مصر الصغير</h2>
+                <p>أجب عن 8 أسئلة واحصل على شهادة تقدير رقمية قابلة للطباعة.</p>
+            </div>
+
+            <div class="card quiz-card">
+                <div class="quiz-top">
+                    <p id="question-number" class="tag"></p>
+                    <p id="streak-badge" class="tag gold">🔥 السلسلة: 0</p>
+                </div>
+
+                <div class="progress">
+                    <div id="progress-bar"></div>
+                </div>
+
+                <h3 id="question"></h3>
+                <div id="answers"></div>
+                <p id="feedback" aria-live="polite"></p>
+
+                <div id="certificate-box" class="certificate" hidden>
+                    <div class="cert-inner">
+                        <p class="eyebrow">شهادة تقدير · رحلة مصر</p>
+                        <h3>سفير مصر الصغير</h3>
+                        <p>تُمنح هذه الشهادة بكل فخر إلى:</p>
+                        <h4 id="cert-name">بطل رحلة مصر</h4>
+                        <p id="cert-score"></p>
+                        <input id="cert-name-input" type="text" placeholder="اكتب اسمك ليظهر على الشهادة">
+                        <button id="print-cert" class="btn primary small">🖨 طباعة الشهادة</button>
+                    </div>
+                </div>
+
+                <button id="next" class="btn primary" hidden>التالي</button>
+            </div>
+        </section>
+
+        <!-- 06: رؤية المستقبل -->
+        <section id="future" class="section light">
+            <div class="section-head">
+                <p class="eyebrow">06 / حلم المستقبل</p>
+                <h2>مصر التي نحلم بها (رؤية 2030)</h2>
+                <p>اختر حلمك لمصر أو أضف فكرتك الخاصة إلى جدار الأحلام.</p>
+            </div>
+
+            <div class="future-grid">
+                <article class="card future-card">
+                    <h3>☀ الطاقة النظيفة</h3>
+                    <p>مدن ذكية تعتمد على الطاقة الشمسية والرياح لحماية البيئة.</p>
+                    <button class="choose">اختر الفكرة</button>
+                </article>
+
+                <article class="card future-card">
+                    <h3>📚 العلم للجميع</h3>
+                    <p>مكتبات رقمية ومختبرات ابتكار تساعد كل طالب على الإبداع.</p>
+                    <button class="choose">اختر الفكرة</button>
+                </article>
+
+                <article class="card future-card">
+                    <h3>🏛 التراث الرقمي</h3>
+                    <p>متاحف افتراضية تحفظ حكايات آثار مصر للأجيال القادمة.</p>
+                    <button class="choose">اختر الفكرة</button>
+                </article>
+            </div>
+
+            <p id="chosen" class="chosen-banner" aria-live="polite"></p>
+
+            <div class="card dreams-wall">
+                <h3>✨ جدار أحلام الطلاب</h3>
+                <form id="dream-form" class="dream-form">
+                    <input id="dream-input" type="text" placeholder="اكتب حلمك لمصر في سطر واحد..." required maxlength="90">
+                    <button type="submit" class="btn primary">أضف حلمي</button>
+                </form>
+                <div id="dreams-list" class="dreams-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>✦ رحلة مصر · مشروع إبداعي لمسابقة <strong>أبدع لوطنك</strong></p>
+        <p class="footer-sub">صُنع بحب لتعزيز الهوية والانتماء الوطني</p>
+    </footer>
+
+    <canvas id="confetti-canvas"></canvas>
+</body>
+</html>
