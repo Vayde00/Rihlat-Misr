@@ -602,8 +602,8 @@ function fireConfetti() {
     }
     draw();
 }
-const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR_ANON_PUBLIC_KEY";
+const SUPABASE_URL = "https://ucwsfifmltlrvssdmfon.supabase.co";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
 
 const sbHeaders = {
     apikey: SUPABASE_ANON_KEY,
